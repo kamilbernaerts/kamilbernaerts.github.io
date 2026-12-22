@@ -1,6 +1,6 @@
 ---
 // A video: a still image that turns into the YouTube player on click (see SpeakingPage.astro).
-const { video, play, lang, large = false } = Astro.props;
+const { video, play, articleLabel, lang, large = false } = Astro.props;
 const start = video.start || 0;
 const href = video.url || `https://www.youtube.com/watch?v=${video.id}${start ? `&t=${start}s` : ''}`;
 ---
@@ -13,6 +13,6 @@ const href = video.url || `https://www.youtube.com/watch?v=${video.id}${start ? 
   </a>
   <div>
     <h3 lang={video.lang}>{video.title}</h3>
-    <p class="caption">{[video.source, video.year, typeof video.length === 'object' ? video.length[lang] : video.length, video.lang.toUpperCase()].filter(Boolean).join(' · ')}</p>
+    <p class="caption">{[video.source, video.year, typeof video.length === 'object' ? video.length[lang] : video.length, video.lang.toUpperCase()].filter(Boolean).join(' · ')}{video.article && <> · <a href={video.article[lang]} target="_blank" rel="noopener">{articleLabel} ↗</a></>}</p>
   </div>
 </div>

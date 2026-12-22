@@ -53,6 +53,7 @@ export const text = {
     videosTitle: 'Watch & listen',
     videosLead: 'Interviews and recorded lectures.',
     play: 'Play video',
+    article: 'Read the article',
 
     bookTitle: 'Book a lecture',
     bookText: 'Tell me about your audience, the occasion and the date you have in mind, and I will propose a fitting format.',
@@ -120,6 +121,7 @@ export const text = {
     videosTitle: 'Bekijk & beluister',
     videosLead: 'Interviews en opnames van lezingen.',
     play: 'Speel video af',
+    article: 'Lees het artikel',
     shorts: 'In korte fragmenten:',
 
     bookTitle: 'Boek een lezing',
@@ -147,6 +149,12 @@ export const text = {
 // Press coverage — titles stay in the language they were published in.
 // If an item exists in both languages, give title and url as { en, nl }.
 export const media = [
+  {
+    title: { en: 'Opponent, not enemy: Kamil Bernaerts on polarisation and democracy', nl: 'Tegenstander, geen vijand: Kamil Bernaerts over polarisatie en democratie' },
+    outlet: 'depolarisatie.be (Spring vzw)',
+    url: { en: 'https://depolarisatie.be/en/opponent-not-enemy-kamil-bernaerts-on-polarisation-and-democracy/', nl: 'https://depolarisatie.be/tegenstander-geen-vijand-kamil-bernaerts-over-polarisatie-en-democratie/' },
+    year: '2026',
+  },
   { title: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview with Kamil Bernaerts & Bert Bakker', outlet: 'Hannah Arendt Instituut', url: 'https://hannah-arendt.institute/nieuws/waarom-politiek-meer-is-dan-feiten/', year: '2026' },
   { title: 'Brussels, my love? — interview on polarisation in Europe (from 19:17)', outlet: 'Euronews', url: 'https://www.youtube.com/watch?v=zErzkHJ7yf0&t=1157s', year: '2025' },
   {
@@ -196,9 +204,10 @@ export const talks = [
 
 // Videos. "featured" is the language of the page on which the video is shown large.
 // The still image is public/images/videos/<id>.jpg; "start" is in seconds.
+// "article" links to a written version, as { en, nl } (optional).
 // For a video that is not on YouTube, give "url" instead of "id": it opens in a new tab.
 export const videos = [
-  { id: 'BknEUELPySc', title: 'Sofagesprek met Kamil Bernaerts', lang: 'nl', source: 'Spring vzw', year: '2026', length: '41 min', featured: 'nl' },
+  { id: 'BknEUELPySc', title: 'Sofagesprek met Kamil Bernaerts', lang: 'nl', source: 'Spring vzw', year: '2026', length: '41 min', featured: 'nl', article: { en: 'https://depolarisatie.be/en/opponent-not-enemy-kamil-bernaerts-on-polarisation-and-democracy/', nl: 'https://depolarisatie.be/tegenstander-geen-vijand-kamil-bernaerts-over-polarisatie-en-democratie/' } },
   { id: 'yfoWLkhk4ls', title: 'Author interview: Affect or emotions?', lang: 'en', source: 'Political Studies Review', year: '2026', length: '21 min', featured: 'en' },
   { id: 'zErzkHJ7yf0', title: 'Brussels, my love? — polarisation in Europe', lang: 'en', source: 'Euronews', year: '2025', length: { en: 'from 19:17', nl: 'vanaf 19:17' }, start: 1157 },
   { url: 'https://www.kuleuven.be/metaforum/publicaties-videos/actualiteitscolleges', title: 'Panel on polarisation, with Kevin Arceneaux, Sien Moens & Stefaan Walgrave', lang: 'en', source: 'KU Leuven Metaforum', year: '2025' },

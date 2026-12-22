@@ -3,10 +3,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from './PageHeader.astro';
 import LinkCard from './LinkCard.astro';
-import { text, media, email } from '../data/speaking.js';
+import VideoCard from './VideoCard.astro';
+import { text, media, email, talks, videos, shorts } from '../data/speaking.js';
 
 const { lang = 'en' } = Astro.props;
 const t = text[lang];
+
+// Sort the lectures and split them at today's date (in Belgium), at build time.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date());
+const upcoming = talks.filter((talk) => talk.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const past = talks.filter((talk) => talk.date < today).sort((a, b) => b.date.localeCompare(a.date));
+const day = (date) => new Intl.DateTimeFormat(lang === 'nl' ? 'nl-BE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
+const inLang = (value) => (value && typeof value === 'object' ? value[lang] : value);
+
+const lead = videos.find((video) => video.featured === lang);
+const otherVideos = videos.filter((video) => video !== lead);
 ---
 
 <BaseLayout title={t.pageTitle} description={t.description} lang={lang}>
@@ -57,25 +68,72 @@ const t = text[lang];
     </div>
   </section>
 
-  <!-- FORMATS + APPEARANCES -->
+  <!-- FORMATS + UPCOMING -->
   <section class="section" id="lectures">
     <div class="container">
-      <div class="grid-2">
+      <div class:list={{ 'grid-2': upcoming.length > 0 }}>
         <div>
           <h2>{t.formatsTitle}</h2>
           <ul class="plain-list">
             {t.formats.map((format) => <li>{format}</li>)}
           </ul>
         </div>
-        <div>
-          <h2>{t.appearancesTitle}</h2>
-          <ul class="plain-list">
-            <li><a href="https://www.vub.be/nl/nieuws/vub-pact-school-tour-caroline-pauwels-atheneum-polarisatie" target="_blank" rel="noopener">VUB PACT School Tour ↗</a> {t.pactNote}</li>
-            <li><a href="https://checkfirst.network/event/lunch-lecture-with-kamil-bernaerts/" target="_blank" rel="noopener">EDMO BELUX Lunch Lecture ↗</a></li>
-            <li><a href="https://puc.kuleuven.be/nl/opleiding/polarisatie-8adjxg90jwgep574/" target="_blank" rel="noopener">KU Leuven Metaforum ↗</a> {t.metaforumNote}</li>
-            <li>{t.haiEvents}</li>
-          </ul>
-        </div>
+        {upcoming.length > 0 && (
+          <div id="upcoming">
+            <h2>{t.upcomingTitle}</h2>
+            <div class="entry-list">
+              {upcoming.map((talk) => (
+          <div class="entry">
+            <div>
+              <h3 class="entry__title" lang={talk.lang}>{talk.url ? <a href={talk.url} target="_blank" rel="noopener">{talk.title}</a> : talk.title}</h3>
+              <p class="entry__sub">{inLang(talk.host)}</p>
+            </div>
+            <div class="entry__meta">
+              <p>{day(talk.date)}{talk.recording && <> · <a href={talk.recording} target="_blank" rel="noopener">{t.recording} ↗</a></>}</p>
+            </div>
+          </div>
+        ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- PAST LECTURES -->
+  <section class="section" id="past">
+    <div class="container">
+      <div class="section__head">
+        <h2>{t.pastTitle}</h2>
+        <p>{t.pastLead}</p>
+      </div>
+      <div class="entry-list entry-list--cols">
+        {past.map((talk) => (
+          <div class="entry">
+            <div>
+              <h3 class="entry__title" lang={talk.lang}>{talk.url ? <a href={talk.url} target="_blank" rel="noopener">{talk.title}</a> : talk.title}</h3>
+              <p class="entry__sub">{inLang(talk.host)}</p>
+            </div>
+            <div class="entry__meta">
+              <p>{day(talk.date)}{talk.recording && <> · <a href={talk.recording} target="_blank" rel="noopener">{t.recording} ↗</a></>}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH & LISTEN -->
+  <section class="section" id="watch">
+    <div class="container">
+      <div class="section__head">
+        <h2>{t.videosTitle}</h2>
+        <p>{t.videosLead}</p>
+      </div>
+      <VideoCard video={lead} play={t.play} lang={lang} large />
+      {lang === 'nl' && <p class="shorts">{t.shorts} {shorts.map((clip, i) => <>{i > 0 && ' · '}<a href={`https://www.youtube.com/shorts/${clip.id}`} target="_blank" rel="noopener" lang="nl">{clip.title} ↗</a></>)}</p>}
+      <div class="grid-2 video-grid">
+        {otherVideos.map((video) => <VideoCard video={video} play={t.play} lang={lang} />)}
       </div>
     </div>
   </section>
@@ -153,3 +211,23 @@ const t = text[lang];
   </section>
 
 </BaseLayout>
+
+<script>
+  // Swap the still image for the YouTube player on click. Without JavaScript,
+  // or with a modifier key, the link simply opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&start=${link.dataset.start}`;
+      player.title = link.dataset.title || '';
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      player.className = 'video__frame';
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>

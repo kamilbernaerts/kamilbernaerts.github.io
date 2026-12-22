@@ -45,10 +45,14 @@ export const text = {
       'Custom format on request',
     ],
 
-    appearancesTitle: 'Selected appearances',
-    pactNote: '(Caroline Pauwels Academy of Critical Thinking)',
-    metaforumNote: 'on polarisation',
-    haiEvents: 'Public events via the Hannah Arendt Institute',
+    upcomingTitle: 'Upcoming',
+    pastTitle: 'Past lectures',
+    pastLead: 'A selection of public lectures, webinars and school talks. Titles are in the language of the lecture.',
+    recording: 'recording',
+
+    videosTitle: 'Watch & listen',
+    videosLead: 'Interviews and recorded lectures. Videos load from YouTube only after you click.',
+    play: 'Play video',
 
     bookTitle: 'Book a lecture',
     bookText: 'Tell me about your audience, the occasion and the date you have in mind, and I will propose a fitting format.',
@@ -108,10 +112,15 @@ export const text = {
       'Ander format op aanvraag',
     ],
 
-    appearancesTitle: 'Een selectie van eerdere lezingen',
-    pactNote: '(Caroline Pauwels Academy of Critical Thinking)',
-    metaforumNote: 'over polarisatie',
-    haiEvents: 'Publieke evenementen via het Hannah Arendt Instituut',
+    upcomingTitle: 'Binnenkort',
+    pastTitle: 'Voorbije lezingen',
+    pastLead: 'Een selectie van publiekslezingen, webinars en gastlessen op school. Titels staan in de taal van de lezing.',
+    recording: 'opname',
+
+    videosTitle: 'Bekijk & beluister',
+    videosLead: "Interviews en opnames van lezingen. Video's laden pas van YouTube nadat je erop klikt.",
+    play: 'Speel video af',
+    shorts: 'In korte fragmenten:',
 
     bookTitle: 'Boek een lezing',
     bookText: 'Vertel me iets over je publiek, de gelegenheid en de datum die je in gedachten hebt, dan stel ik een passend format voor.',
@@ -137,6 +146,8 @@ export const text = {
 
 // Press coverage — titles stay in the language they were published in.
 export const media = [
+  { title: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview with Kamil Bernaerts & Bert Bakker', outlet: 'Hannah Arendt Instituut', url: 'https://hannah-arendt.institute/nieuws/waarom-politiek-meer-is-dan-feiten/', year: '2026' },
+  { title: 'Brussels, my love? — interview on polarisation in Europe (from 19:17)', outlet: 'Euronews', url: 'https://www.youtube.com/watch?v=zErzkHJ7yf0&t=1157s', year: '2025' },
   { title: 'Polarisatie: bedreiging of motor voor democratie? — press release PhD', outlet: 'VUB Press', url: 'https://press.vub.ac.be/polarisatie-bedreiging-of-motor-voor-democratie', year: '2025' },
   { title: '"Democracy is never finished" — interview with Kamil Bernaerts & Didier Caluwaerts', outlet: 'VUB News', url: 'https://www.vub.be/en/news/democracy-is-never-finished', year: '2024' },
   { title: 'Onderzoek VUB: Belgische democratie minder gevoelig voor polarisering', outlet: 'Knack', url: 'https://www.knack.be/nieuws/belgie/politiek/onderzoek-vub-belgische-democratie-minder-gevoelig-voor-polarisering/', year: '2022' },
@@ -146,4 +157,50 @@ export const media = [
   { title: 'La démocratie belge moins sensible à la polarisation', outlet: 'La Libre Belgique', url: 'https://www.lalibre.be/belgique/societe/2022/12/09/la-democratie-belge-moins-sensible-a-la-polarisation-MQ7FYPXDKVFLJO7TVFDED2L3QA/', year: '2022' },
   { title: "Belgium's democracy less prone to polarisation", outlet: 'The Brussels Times', url: 'https://www.brusselstimes.com/politics/335217/belgiums-democracy-less-prone-to-polarisation', year: '2022' },
   { title: 'La démocratie belge moins sensible à la polarisation', outlet: 'RTL Info', url: 'https://www.rtl.be/info/belgique/politique/la-democratie-belge-moins-sensible-a-la-polarisation-1420273.aspx', year: '2022' },
+];
+
+// Lectures — add new ones anywhere in this list. The page sorts them by date
+// and puts them under "Upcoming" or "Past lectures" each time the site is built.
+//   date:      'YYYY-MM-DD'
+//   title:     in the language of the lecture (lang: 'nl' or 'en')
+//   host:      organiser and place (optional), as one text or as { en, nl }
+//   url:       event page (optional)
+//   recording: link to a video (optional)
+const vubProfile = 'https://researchportal.vub.be/en/persons/kamil-bernaerts/';
+const schoolTalk = { en: 'School guest lecture', nl: 'Gastles op school' };
+
+export const talks = [
+  { date: '2027-01-14', lang: 'nl', title: 'Democratie Deep Dive: Wat met democratie buiten het stemhokje?', host: 'Hannah Arendt Instituut, Mechelen', url: 'https://hannah-arendt.institute/agenda/democratie-buiten-het-stemhokje-deep-dive/' },
+  { date: '2026-12-10', lang: 'nl', title: 'Democratie Deep Dive: Doet mijn stem er eigenlijk toe?', host: 'Hannah Arendt Instituut, Mechelen' },
+  { date: '2026-11-26', lang: 'nl', title: 'Democratie Deep Dive: Kan de regering zomaar doen wat ze wil?', host: 'Hannah Arendt Instituut, Mechelen' },
+  { date: '2026-10-28', lang: 'nl', title: "Democratie in een polariserend discours: risico's en mogelijkheden", host: 'Mensen & Wetenschap Edegem', url: 'https://www.vtckruispunt.be/activiteiten/detail/2136/lezingenreeks-democratie-vandaag' },
+  { date: '2026-10-13', lang: 'nl', title: 'Democratie Deep Dive: Wie is de baas in een democratie?', host: 'Hannah Arendt Instituut, Mechelen' },
+  { date: '2026-09-27', lang: 'nl', title: 'De autocratiserende tsunami', host: 'HVV Vrijdenkend Mortsel', url: 'https://www.mortsel.be/activiteiten/detail/7579/de-autocratiserende-tsunami' },
+  { date: '2026-03-19', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: { en: 'School guest lecture, Sint-Jozefcollege Turnhout', nl: 'Gastles, Sint-Jozefcollege Turnhout' }, url: 'https://www.sjt.be/single-post/prof-voor-de-klas-in-5-en-6-hw' },
+  { date: '2025-10-23', lang: 'nl', title: 'De rol van polarisatie in hedendaagse democratie', host: 'Keynote', url: vubProfile },
+  { date: '2025-05-16', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: 'VUB PACT School Tour, Caroline Pauwels Atheneum, Molenbeek', url: 'https://www.vub.be/nl/nieuws/vub-pact-school-tour-caroline-pauwels-atheneum-polarisatie' },
+  { date: '2025-05-14', lang: 'nl', title: 'Wat is polarisatie en hoe is het gelinkt aan de democratie?', host: { en: 'Public lecture', nl: 'Publiekslezing' }, url: vubProfile },
+  { date: '2025-05-06', lang: 'en', title: 'Does polarisation really undermine democracy?', host: 'KU Leuven Metaforum, online', url: 'https://puc.kuleuven.be/nl/opleiding/polarisatie-8adjxg90jwgep574/' },
+  { date: '2025-03-25', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: schoolTalk, url: vubProfile },
+  { date: '2025-03-18', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: schoolTalk, url: vubProfile },
+  { date: '2024-11-20', lang: 'en', title: 'The importance of institutional design for polarization', host: 'Fair Vote Canada, webinar', url: 'https://researchportal.vub.be/en/activities/the-importance-of-institutional-design-for-polarization/', recording: 'https://www.youtube.com/watch?v=hhbiUFeKaHc' },
+  { date: '2024-03-14', lang: 'nl', title: 'Polarisatie en democratie', host: { en: 'Public lecture', nl: 'Publiekslezing' }, url: vubProfile },
+  { date: '2023-12-18', lang: 'en', title: 'How some democracies are more susceptible to polarisation than others', host: 'EDMO BELUX Lunch Lecture, online', url: 'https://belux.edmo.eu/event/edmo-belux-lunch-lecture-how-some-democracies-are-more-susceptible-to-polarisation-than-others/', recording: 'https://www.youtube.com/watch?v=Fs6Sr2LqB3g' },
+];
+
+// Videos. "featured" is the language of the page on which the video is shown large.
+// The still image is public/images/videos/<id>.jpg; "start" is in seconds.
+export const videos = [
+  { id: 'BknEUELPySc', title: 'Sofagesprek met Kamil Bernaerts', lang: 'nl', source: 'Spring vzw', year: '2026', length: '41 min', featured: 'nl' },
+  { id: 'yfoWLkhk4ls', title: 'Author interview: Affect or emotions?', lang: 'en', source: 'Political Studies Review', year: '2026', length: '21 min', featured: 'en' },
+  { id: 'zErzkHJ7yf0', title: 'Brussels, my love? — polarisation in Europe', lang: 'en', source: 'Euronews', year: '2025', length: { en: 'from 19:17', nl: 'vanaf 19:17' }, start: 1157 },
+  { id: 'hhbiUFeKaHc', title: 'Polarization and Democracy', lang: 'en', source: 'Fair Vote Canada', year: '2024', length: '67 min' },
+  { id: 'Fs6Sr2LqB3g', title: 'How some democracies are more susceptible to polarisation than others', lang: 'en', source: 'EDMO BELUX', year: '2023', length: '46 min' },
+];
+
+// Short clips from the Sofagesprek.
+export const shorts = [
+  { id: 'Ga3w5FPD_G4', title: 'Wat is affectieve polarisatie?' },
+  { id: 'Tjf4fURGNL4', title: 'België minder gepolariseerd: wat coalitiestelsels anders doen' },
+  { id: 'vEzdCZg5-EA', title: 'Meer sociaal contact, méér polarisatie?' },
 ];

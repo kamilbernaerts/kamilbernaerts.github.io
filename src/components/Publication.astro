@@ -25,6 +25,7 @@ const abstract = raw.startsWith('<')
       {oa && <> · <span class={`oa-badge oa-${pub.oa}`} title={oa.title}>{oa.label}</span></>}
       {pub.url && <> · <a href={pub.url} target="_blank" rel="noopener">published ↗</a></>}
       {pub.aam && <> · <a href={pub.aam} target="_blank" rel="noopener">AAM ↗</a></>}
+      {pub.video && <> · <a href={pub.video} target="_blank" rel="noopener">author interview ↗</a></>}
     </p>
   </div>
   {abstract && (

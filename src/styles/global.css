@@ -600,6 +600,46 @@ main > .section:last-child > .container--narrow { border-bottom: none; }
   hyphens: auto;
 }
 
+/* ===== VIDEOS (Public speaking) ===== */
+.video--large {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.video--large h3 { font-size: 1.625rem; }
+
+.video__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.video__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.video__play {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.video__frame:hover .video__play { background: var(--ink); color: var(--paper); }
+
+.video:not(.video--large) h3 { margin-top: 0.75rem; }
+.video-grid { margin-top: 2rem; }
+.shorts { margin-top: 1.25rem; font-size: 1rem; color: var(--ink-soft); }
+
 /* ===== FILTERS (Writing) ===== */
 .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -919,6 +959,7 @@ main > .section:last-child > .container--narrow { border-bottom: none; }
   .grid-3,
   .split,
   .split--even,
+  .video--large,
   .front__story,
   .entry-list--cols { grid-template-columns: 1fr; }
 

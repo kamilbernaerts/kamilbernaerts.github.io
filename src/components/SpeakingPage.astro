@@ -130,10 +130,10 @@ const otherVideos = videos.filter((video) => video !== lead);
         <h2>{t.videosTitle}</h2>
         <p>{t.videosLead}</p>
       </div>
-      <VideoCard video={lead} play={t.play} lang={lang} large />
+      <VideoCard video={lead} play={t.play} articleLabel={t.article} lang={lang} large />
       {lang === 'nl' && <p class="shorts">{t.shorts} {shorts.map((clip, i) => <>{i > 0 && ' · '}<a href={`https://www.youtube.com/shorts/${clip.id}`} target="_blank" rel="noopener" lang="nl">{clip.title} ↗</a></>)}</p>}
       <div class="grid-2 video-grid">
-        {otherVideos.map((video) => <VideoCard video={video} play={t.play} lang={lang} />)}
+        {otherVideos.map((video) => <VideoCard video={video} play={t.play} articleLabel={t.article} lang={lang} />)}
       </div>
     </div>
   </section>

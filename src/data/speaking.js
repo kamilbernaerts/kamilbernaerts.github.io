@@ -51,7 +51,7 @@ export const text = {
     recording: 'recording',
 
     videosTitle: 'Watch & listen',
-    videosLead: 'Interviews and recorded lectures. Videos load from YouTube only after you click.',
+    videosLead: 'Interviews and recorded lectures.',
     play: 'Play video',
 
     bookTitle: 'Book a lecture',
@@ -118,7 +118,7 @@ export const text = {
     recording: 'opname',
 
     videosTitle: 'Bekijk & beluister',
-    videosLead: "Interviews en opnames van lezingen. Video's laden pas van YouTube nadat je erop klikt.",
+    videosLead: 'Interviews en opnames van lezingen.',
     play: 'Speel video af',
     shorts: 'In korte fragmenten:',
 

@@ -155,8 +155,8 @@ export const media = [
     url: { en: 'https://depolarisatie.be/en/opponent-not-enemy-kamil-bernaerts-on-polarisation-and-democracy/', nl: 'https://depolarisatie.be/tegenstander-geen-vijand-kamil-bernaerts-over-polarisatie-en-democratie/' },
     year: '2026',
   },
-  { title: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview with Kamil Bernaerts & Bert Bakker', outlet: 'Hannah Arendt Instituut', url: 'https://hannah-arendt.institute/nieuws/waarom-politiek-meer-is-dan-feiten/', year: '2026' },
-  { title: 'Brussels, my love? — interview on polarisation in Europe (from 19:17)', outlet: 'Euronews', url: 'https://www.youtube.com/watch?v=zErzkHJ7yf0&t=1157s', year: '2025' },
+  { title: { en: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview with Kamil Bernaerts & Bert Bakker', nl: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview met Kamil Bernaerts & Bert Bakker' }, outlet: 'Hannah Arendt Instituut', url: 'https://hannah-arendt.institute/nieuws/waarom-politiek-meer-is-dan-feiten/', year: '2026' },
+  { title: { en: 'Brussels, my love? — interview on polarisation in Europe (from 19:17)', nl: 'Brussels, my love? — interview over polarisatie in Europa (vanaf 19:17)' }, outlet: 'Euronews', url: 'https://www.youtube.com/watch?v=zErzkHJ7yf0&t=1157s', year: '2025' },
   {
     title: { en: 'Polarization: threat or driver for democracy? — press release PhD', nl: 'Polarisatie: bedreiging of motor voor democratie? — persbericht doctoraat' },
     outlet: 'VUB Press',

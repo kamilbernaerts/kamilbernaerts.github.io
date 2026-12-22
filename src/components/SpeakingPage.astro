@@ -163,8 +163,8 @@ const otherVideos = videos.filter((video) => video !== lead);
         {media.map((item) => (
           <div class="entry">
             <div>
-              <h3 class="entry__title">{item.title}</h3>
-              <p class="entry__sub"><a href={item.url} target="_blank" rel="noopener">{item.outlet} ↗</a></p>
+              <h3 class="entry__title">{inLang(item.title)}</h3>
+              <p class="entry__sub"><a href={inLang(item.url)} target="_blank" rel="noopener">{item.outlet} ↗</a></p>
             </div>
             <div class="entry__meta"><p>{item.year}</p></div>
           </div>

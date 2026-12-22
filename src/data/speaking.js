@@ -145,10 +145,16 @@ export const text = {
 };
 
 // Press coverage — titles stay in the language they were published in.
+// If an item exists in both languages, give title and url as { en, nl }.
 export const media = [
   { title: 'Waarom politiek meer is dan alleen maar feiten: emoties, polarisatie en democratie — interview with Kamil Bernaerts & Bert Bakker', outlet: 'Hannah Arendt Instituut', url: 'https://hannah-arendt.institute/nieuws/waarom-politiek-meer-is-dan-feiten/', year: '2026' },
   { title: 'Brussels, my love? — interview on polarisation in Europe (from 19:17)', outlet: 'Euronews', url: 'https://www.youtube.com/watch?v=zErzkHJ7yf0&t=1157s', year: '2025' },
-  { title: 'Polarisatie: bedreiging of motor voor democratie? — press release PhD', outlet: 'VUB Press', url: 'https://press.vub.ac.be/polarisatie-bedreiging-of-motor-voor-democratie', year: '2025' },
+  {
+    title: { en: 'Polarization: threat or driver for democracy? — press release PhD', nl: 'Polarisatie: bedreiging of motor voor democratie? — persbericht doctoraat' },
+    outlet: 'VUB Press',
+    url: { en: 'https://press.vub.ac.be/polarization-threat-or-driver-for-democracy', nl: 'https://press.vub.ac.be/polarisatie-bedreiging-of-motor-voor-democratie' },
+    year: '2025',
+  },
   { title: '"Democracy is never finished" — interview with Kamil Bernaerts & Didier Caluwaerts', outlet: 'VUB News', url: 'https://www.vub.be/en/news/democracy-is-never-finished', year: '2024' },
   { title: 'Onderzoek VUB: Belgische democratie minder gevoelig voor polarisering', outlet: 'Knack', url: 'https://www.knack.be/nieuws/belgie/politiek/onderzoek-vub-belgische-democratie-minder-gevoelig-voor-polarisering/', year: '2022' },
   { title: 'VUB: Belgische democratie is minder gevoelig aan polarisering', outlet: 'Het Laatste Nieuws', url: 'https://www.hln.be/binnenland/vub-belgische-democratie-is-minder-gevoelig-aan-polarisering~a19058f5/', year: '2022' },
@@ -180,7 +186,7 @@ export const talks = [
   { date: '2025-10-23', lang: 'nl', title: 'De rol van polarisatie in hedendaagse democratie', host: 'Keynote', url: vubProfile },
   { date: '2025-05-16', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: 'VUB PACT School Tour, Caroline Pauwels Atheneum, Molenbeek', url: 'https://www.vub.be/nl/nieuws/vub-pact-school-tour-caroline-pauwels-atheneum-polarisatie' },
   { date: '2025-05-14', lang: 'nl', title: 'Wat is polarisatie en hoe is het gelinkt aan de democratie?', host: { en: 'Public lecture', nl: 'Publiekslezing' }, url: vubProfile },
-  { date: '2025-05-06', lang: 'en', title: 'Does polarisation really undermine democracy?', host: 'KU Leuven Metaforum, online', url: 'https://puc.kuleuven.be/nl/opleiding/polarisatie-8adjxg90jwgep574/' },
+  { date: '2025-05-06', lang: 'en', title: 'Does polarisation really undermine democracy?', host: 'KU Leuven Metaforum, online', url: 'https://puc.kuleuven.be/nl/opleiding/polarisatie-8adjxg90jwgep574/', recording: 'https://www.kuleuven.be/metaforum/publicaties-videos/actualiteitscolleges' },
   { date: '2025-03-25', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: schoolTalk, url: vubProfile },
   { date: '2025-03-18', lang: 'nl', title: 'Ondergraaft polarisatie de democratie?', host: schoolTalk, url: vubProfile },
   { date: '2024-11-20', lang: 'en', title: 'The importance of institutional design for polarization', host: 'Fair Vote Canada, webinar', url: 'https://researchportal.vub.be/en/activities/the-importance-of-institutional-design-for-polarization/', recording: 'https://www.youtube.com/watch?v=hhbiUFeKaHc' },
@@ -190,10 +196,12 @@ export const talks = [
 
 // Videos. "featured" is the language of the page on which the video is shown large.
 // The still image is public/images/videos/<id>.jpg; "start" is in seconds.
+// For a video that is not on YouTube, give "url" instead of "id": it opens in a new tab.
 export const videos = [
   { id: 'BknEUELPySc', title: 'Sofagesprek met Kamil Bernaerts', lang: 'nl', source: 'Spring vzw', year: '2026', length: '41 min', featured: 'nl' },
   { id: 'yfoWLkhk4ls', title: 'Author interview: Affect or emotions?', lang: 'en', source: 'Political Studies Review', year: '2026', length: '21 min', featured: 'en' },
   { id: 'zErzkHJ7yf0', title: 'Brussels, my love? — polarisation in Europe', lang: 'en', source: 'Euronews', year: '2025', length: { en: 'from 19:17', nl: 'vanaf 19:17' }, start: 1157 },
+  { url: 'https://www.kuleuven.be/metaforum/publicaties-videos/actualiteitscolleges', title: 'Panel on polarisation, with Kevin Arceneaux, Sien Moens & Stefaan Walgrave', lang: 'en', source: 'KU Leuven Metaforum', year: '2025' },
   { id: 'hhbiUFeKaHc', title: 'Polarization and Democracy', lang: 'en', source: 'Fair Vote Canada', year: '2024', length: '67 min' },
   { id: 'Fs6Sr2LqB3g', title: 'How some democracies are more susceptible to polarisation than others', lang: 'en', source: 'EDMO BELUX', year: '2023', length: '46 min' },
 ];

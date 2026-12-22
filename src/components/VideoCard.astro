@@ -2,15 +2,17 @@
 // A video: a still image that turns into the YouTube player on click (see SpeakingPage.astro).
 const { video, play, lang, large = false } = Astro.props;
 const start = video.start || 0;
-const href = `https://www.youtube.com/watch?v=${video.id}${start ? `&t=${start}s` : ''}`;
+const href = video.url || `https://www.youtube.com/watch?v=${video.id}${start ? `&t=${start}s` : ''}`;
 ---
 <div class:list={['video', { 'video--large': large }]}>
-  <a href={href} class="video__frame" data-video={video.id} data-start={start} data-title={video.title} aria-label={`${play}: ${video.title}`}>
-    <img src={`/images/videos/${video.id}.jpg`} alt="" loading="lazy" />
-    <span class="video__play" aria-hidden="true">▶</span>
+  <a href={href} class="video__frame" data-video={video.id} data-start={video.id && start} data-title={video.id && video.title} aria-label={`${play}: ${video.title}`} {...(video.url ? { target: '_blank', rel: 'noopener' } : {})}>
+    {video.id
+      ? <img src={`/images/videos/${video.id}.jpg`} alt="" loading="lazy" />
+      : <span class="video__plate" aria-hidden="true">{video.source}</span>}
+    <span class="video__play" aria-hidden="true">{video.url ? '↗' : '▶'}</span>
   </a>
   <div>
     <h3 lang={video.lang}>{video.title}</h3>
-    <p class="caption">{video.source} · {video.year} · {typeof video.length === 'object' ? video.length[lang] : video.length} · {video.lang.toUpperCase()}</p>
+    <p class="caption">{[video.source, video.year, typeof video.length === 'object' ? video.length[lang] : video.length, video.lang.toUpperCase()].filter(Boolean).join(' · ')}</p>
   </div>
 </div>

@@ -6,6 +6,7 @@
 //   oa:        'gold' | 'green' | 'diamond' (leave out if not applicable)
 //   url:       link to the published version
 //   aam:       link to the accepted author manuscript (optional)
+//   video:     link to a video about the article (optional)
 //   abstract:  paste the abstract between the two backticks: abstract: `...`
 //              It then appears as a fold-out under the title. Leave the
 //              backticks empty (``) and no fold-out is shown. For several
@@ -57,6 +58,7 @@ export const published = [
     oa: 'green',
     url: 'https://journals.sagepub.com/doi/epub/10.1177/14789299261438223',
     aam: 'https://researchportal.vub.be/en/publications/affect-or-emotions-disaggregating-affective-polarisation-to-expla/',
+    video: 'https://www.youtube.com/watch?v=yfoWLkhk4ls',
     abstract: `While democratic support remains robust, support for liberal-democratic institutions has markedly declined across established democracies. Affective polarisation features prominently in theoretical accounts of this erosion, yet empirical investigations yield contradictory findings. This study posits that such inconsistencies stem from conceptual and measurement limitations in conventional operationalisations of affective polarisation. Drawing on an original survey experiment in Belgium and the United Kingdom (N = 2000), I advance a multidimensional approach transcending political parties to examine polarisation across a salient societal cleavage (“wokeness”) while differentiating between dislike, social distance, and negative emotions. My analysis yields three contributions: first, conventional measures of affective polarisation demonstrate limited explanatory capacity regarding liberal-democratic support: if anything, they are weakly positively related to support for liberal democracy. Second, negative emotional responses towards a specified actor consistently relate to diminished liberal-democratic support across all experimental conditions and national contexts. Third, dislike and social distance directed specifically towards anti-democratic actors relate to more liberal-democratic support (and vice versa), revealing the crucial importance of taking into account the standpoint on democracy by those whom respondents polarise against. These findings invite theoretical reconsideration of affective polarisation’s relationship with democracy and empirical reoperationalisation of the measure of affective polarisation.`,
   },
   {
